@@ -1,15 +1,3 @@
-# ==========================================
-# Setup-WebServer.ps1
-# PowerShell script to install Apache, open ports, start the service, create a webpage, and log steps
-# ==========================================
-
-$LogFile = "/var/log/setup.log"
-
-# Logging function
-function Write-Log($message) {
-    $timestamp = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
-    "$timestamp - $message" | Out-File -FilePath $LogFile -Append
-    Write-Output "[INFO] $message"
 }
 
 Write-Log "Starting web server setup..."
@@ -55,4 +43,16 @@ sudo firewall-cmd --reload
 Write-Log "Firewall configured successfully."
 
 # Step 7: Create a basic web page
-"Setup-WebServer.ps1" [readonly] 69L, 2239B                                                                                                                                                     13,1          Top
+$WebFolder = "/var/www/html"
+$IndexFile = "$WebFolder/index.html"
+Write-Log "Creating web content folder and index.html..."
+sudo bash -c "echo 'Hello from PowerShell' > $IndexFile"
+Write-Log "index.html created successfully."
+
+# Step 8: Report SELinux status (optional)
+$selinuxStatus = bash -c "sestatus"
+Write-Log "Current SELinux status:`n$selinuxStatus"
+
+Write-Log "Web server setup completed successfully!"
+
+                                                                                                                                                                                                69,0-1        Bot
